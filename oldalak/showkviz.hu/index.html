@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShowKvíz, kvíz, krimi és szavazás rendezvényekre</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Kvíz játékmesterrel, közösen megoldott krimi és élő szavazás céges rendezvényekre. Próbáld ki mindhármat az oldalon.">
+<!-- Amíg az impresszum nincs kész, a keresők ne listázzák. Utána ezt a sort töröld. -->
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light;--red:#C4141C;--deep:#8E0B12;--ink:#17191F;--paper:#FFF;--mist:#F1EFEC;--grey:#5B5F69;--line:#D9D6D1;--sun:#FFD447}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;font-stretch:112%;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding-block:clamp(52px,7vw,96px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{font-size:19px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--ink);color:#fff;font:700 17px/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#33363f}:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding-inline:max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:26px;min-height:64px}
+.top a{text-decoration:none;font-weight:600}.top a:hover{text-decoration:underline}
+.top .name{font-weight:800;font-stretch:112%;font-size:19px;margin-right:auto}
+.top .btn{background:#fff;color:var(--ink);min-height:44px;padding:8px 16px;white-space:nowrap}
+@media(max-width:860px){.lnk{display:none}}
+.hero{position:relative;background:linear-gradient(var(--red),#A90F17);color:#fff;padding:clamp(26px,3.4vw,46px) max(5vw,16px) 118px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(70,0,5,.16) 46px 70px,transparent 70px 92px)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8.4fr);gap:clamp(24px,3.4vw,52px);align-items:center}
+.hero h1{font-size:clamp(36px,4.3vw,54px)}
+.tabs{display:grid;gap:8px;margin-top:26px}
+.tabs button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:8px 16px;border:2px solid rgba(255,255,255,.55);border-radius:6px;background:transparent;color:#fff;font:700 18px/1.2 Archivo,Arial,sans-serif;cursor:pointer;text-align:left}
+.tabs button span{font-weight:500;font-size:14px}
+.tabs button:hover{border-color:#fff}.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:20px;align-items:end}
+.wall{background:var(--ink);border:10px solid #2A2D36;border-bottom-width:14px;border-radius:4px;min-height:430px;padding:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 22px 0 -10px var(--deep)}
+.wall h2{font-size:clamp(23px,2.6vw,34px);line-height:1.12}.wall p{font-size:17px;color:#E4E2DF}.wall .big{font-size:clamp(20px,2.1vw,26px);line-height:1.3;color:#fff}
+.phone{background:#0D0E12;border-radius:30px;padding:12px;box-shadow:0 18px 0 -8px var(--deep)}
+.scr{background:#fff;color:var(--ink);border-radius:20px;min-height:390px;padding:20px 14px 16px;display:flex;flex-direction:column;gap:9px;justify-content:center;outline:0}
+.scr p{font-size:16px;line-height:1.4}.scr strong{font-size:22px;line-height:1.15;font-stretch:108%}
+.scr button{min-height:52px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1.2 Archivo,Arial,sans-serif;padding:8px 10px;cursor:pointer;text-align:left}
+.scr button:hover{background:var(--sun)}.scr .go{background:var(--red);border-color:var(--red);color:#fff;text-align:center}.scr .go:hover{background:var(--deep)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts div{border:2px solid #4A4E5A;border-radius:6px;padding:11px 13px;font-weight:600;color:#fff}.opts .ok{background:var(--sun);border-color:var(--sun);color:var(--ink)}.opts .no{opacity:.45}
+.time{height:10px;background:#3A3D47;border-radius:5px;overflow:hidden}.time i{display:block;height:100%;width:100%;background:var(--sun)}
+.bars{display:grid;gap:9px}.bars div{display:grid;grid-template-columns:minmax(84px,30%) minmax(0,1fr) 52px;gap:10px;align-items:center;color:#fff;font-weight:600;font-size:16px}
+.bars u{display:block;height:24px;background:#3A3D47;border-radius:3px;text-decoration:none;overflow:hidden}.bars i{display:block;height:100%;background:#fff;transition:width .5s}.bars .me i{background:var(--sun)}.bars b{text-align:right}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sus svg{width:100%;max-height:128px;background:#EDE7DD;border-radius:4px;display:block}.sus h3{font-size:17px;color:#fff;margin:9px 0 3px}.sus p{font-size:15px;line-height:1.35}
+.hall{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:104px;display:block}
+.night{position:absolute;inset:0;background:#060406;opacity:0;pointer-events:none;transition:opacity .35s;z-index:3}.hero.off .night{opacity:.93}
+.fine{font-size:14px;margin-top:16px;color:#FFE3E1}
+@media(max-width:1080px){.hero .in{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{justify-content:center;text-align:center}.tabs button span{display:none}}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.wall{min-height:300px;border-width:7px}.phone{width:min(300px,100%);margin:auto}.scr{min-height:300px}.tabs button{font-size:16px;padding:8px 6px}.sus{gap:8px}.sus p{font-size:14px}.sus h3{font-size:15px}}
+@media(max-width:430px){.sus{grid-template-columns:minmax(0,1fr)}.sus div{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px}.sus svg{grid-row:span 2}.sus h3{margin-top:0}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,76px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .btn{margin-top:26px}
+.qs{display:grid;gap:0;border-top:3px solid var(--ink)}
+.qs div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.qs b{color:var(--red)}.qs p{font-size:20px;line-height:1.35;font-weight:600}
+@media(max-width:520px){.qs div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.dark{background:var(--ink);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:42px}
+.cases article{background:#fff;color:var(--ink);border-radius:6px;overflow:hidden}.cases svg{display:block;width:100%}
+.cases div{padding:22px 24px 26px}.cases h3{font-size:26px;margin-bottom:8px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}.ways>div{border-top:3px solid var(--red);padding-top:18px}.ways p{color:#DDDBD8;margin-top:8px}
+.dark .btn{background:#fff;color:var(--ink);margin-top:36px}.dark .btn:hover{background:var(--sun)}
+@media(max-width:700px){.cases,.ways{grid-template-columns:minmax(0,1fr)}}
+.sunny{background:var(--sun)}
+.uses{list-style:none;margin:28px 0 0;padding:0;border-top:3px solid var(--ink)}.uses li{padding:14px 0;border-bottom:1px solid rgba(23,25,31,.35);font-size:19px;font-weight:600}
+.own{background:#fff;border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+input,textarea,select{width:100%;min-height:48px;padding:10px 12px;border:2px solid #7C808A;border-radius:6px;background:#fff;color:var(--ink);font:500 17px/1.4 Archivo,Arial,sans-serif}
+.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:38px 0 60px}
+.split div{border-top:3px solid var(--red);padding-top:16px}.split p{margin-top:8px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--mist);border-radius:6px}.who>div{padding:clamp(22px,3vw,38px)}.who>div+div{border-left:1px solid var(--line)}
+.who ul{margin:14px 0 0;padding-left:20px}.who li{margin:7px 0}
+@media(max-width:860px){.split{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.split,.who{grid-template-columns:minmax(0,1fr)}.who>div+div{border-left:0;border-top:1px solid var(--line)}}
+.faq{background:var(--mist)}.faq .in{max-width:860px}
+details{border-bottom:1px solid #BDB9B3}details:first-of-type{margin-top:30px;border-top:3px solid var(--ink)}
+summary{padding:18px 0;font-weight:700;font-size:19px;cursor:pointer}details p{padding:0 0 20px}
+.ask{background:var(--red);color:#fff}.ask form{background:#fff;color:var(--ink);border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:14px}
+.ask .tel{display:block;font-size:clamp(23px,2.6vw,32px);font-weight:800;margin-top:26px}.ask .mail{display:inline-block;font-size:19px;font-weight:600;margin-top:8px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+#msg:empty{display:none}#msg{font-weight:600}
+footer{background:var(--ink);color:#DDDBD8;padding:30px max(5vw,16px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="name" href="#demo" aria-label="ShowKvíz"><img src="logo.svg" alt="" width="134" height="36" style="display:block;height:34px;width:auto"></a>
+  <nav style="display:contents"><a class="lnk" href="#kviz">Kvíz</a><a class="lnk" href="#krimi">Krimi</a><a class="lnk" href="#szavazas">Szavazás</a><a class="lnk" href="#kerdesek">Kérdések</a></nav>
+  <a class="btn" href="#kapcsolat">Kérek ajánlatot</a>
+</div></header>
+
+<section class="hero" id="demo">
+  <div class="in">
+    <div>
+      <h1>Az egész terem játszik</h1>
+      <p class="lead">Kvíz játékmesterrel, közösen megoldott krimi és élő szavazás a rendezvényedre. A vendégek a telefonjukon válaszolnak, az eredmény azonnal a falon van.</p>
+      <div class="tabs" role="group" aria-label="Melyiket próbálod ki?">
+        <button id="t-kviz" aria-pressed="true">Kvíz<span>4 kérdés</span></button>
+        <button id="t-krimi" aria-pressed="false">Krimi<span>2 perces ügy</span></button>
+        <button id="t-szav" aria-pressed="false">Szavazás<span>1 kérdés</span></button>
+      </div>
+      <p class="fine">Próbáld ki itt. A többi játékost és a szavazataikat a demó szimulálja.</p>
+    </div>
+    <div class="stage">
+      <div class="wall" id="wall" aria-live="polite"><h2>Mennyire figyel a csapatod?</h2><p class="big">Négy kérdés, mindegyikre 15 másodperc. Aki gyorsabb, több pontot kap.</p></div>
+      <div class="phone"><div class="scr" id="scr" tabindex="-1"><strong>Ez a te telefonod</strong><p>Innen játszol, a falon pedig azt látod, amit az egész terem.</p></div></div>
+    </div>
+  </div>
+  <svg class="hall" id="hall" viewBox="0 0 1200 104" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="night"></div>
+</section>
+
+<section class="band" id="kviz"><div class="in two">
+  <div>
+    <h2>Kvíz játékmesterrel</h2>
+    <p class="lead">Önállóan is megrendelheted, krimi nélkül. A játékmester vezeti a műsort, felolvassa a kérdéseket, és kommentálja az állást, így nem csend és telefonnyomkodás lesz belőle.</p>
+    <p style="margin-top:14px">Játszhattok egyénileg vagy asztalonként. A hosszát a programotokhoz igazítjuk: lehet két fogás közötti szünet vagy az este fő műsorszáma.</p>
+    <a class="btn" href="#demo" data-play="kviz">Kipróbálom a kvízt</a>
+  </div>
+  <div class="qs">
+    <div><b>Általános</b><p>Hány húrja van egy hegedűnek?</p></div>
+    <div><b>Rólatok</b><p>Melyik osztály költözött idén új irodába?</p></div>
+    <div><b>Képes</b><p>Kinek a gyerekkori fotója ez?</p></div>
+    <div><b>Szakmai</b><p>Melyik termékünk készült el először?</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="krimi"><div class="in">
+  <h2>Krimi, amit a terem old meg</h2>
+  <p class="lead">Valami történik a rendezvényen, és a vendégek lesznek a nyomozók. A többség dönti el, merre halad az ügy, és a végén közösen neveznek meg egy tettest. Lehet, hogy tévednek.</p>
+  <div class="cases">
+    <article>
+      <svg viewBox="0 0 560 250" aria-hidden="true"><rect width="560" height="250" fill="#8E0B12"/><path d="M200 0h160l130 250H70z" fill="#C4141C"/><ellipse cx="280" cy="214" rx="190" ry="22" fill="#5E060B"/><path d="M246 94v-18q0-12 12-12h44q12 0 12 12v18h-12V76h-44v18z" fill="#7F858F"/><rect x="172" y="92" width="216" height="118" rx="10" fill="#C9CDD3"/><path d="M172 160h216v40q0 10-10 10H182q-10 0-10-10z" fill="#A3A9B2"/><path d="M172 102q0-10 10-10h196q10 0 10 10v5H172z" fill="#EEF0F2"/><path d="M172 150h216v5H172z" fill="#7F858F"/><rect x="208" y="142" width="26" height="22" rx="3" fill="#5B616B"/><rect x="326" y="142" width="26" height="22" rx="3" fill="#5B616B"/></svg>
+      <div><h3>Az ezüst bőrönd</h3><p>Percekkel az este fénypontja előtt eltűnik egy bőrönd. Négy gyanúsított van, és mindegyik titkol valamit.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 560 250" aria-hidden="true"><rect width="560" height="250" fill="#FFD447"/><path d="M0 206h560v44H0z" fill="#E0B21F"/><rect x="92" y="28" width="376" height="156" rx="4" fill="#17191F"/><path d="M130 184h12v28h-12zM418 184h12v28h-12z" fill="#17191F"/><text x="280" y="98" text-anchor="middle" fill="#fff" font-family="Archivo,Arial" font-weight="700" font-size="25">Valaki ebben a teremben</text><text x="280" y="132" text-anchor="middle" fill="#fff" font-family="Archivo,Arial" font-weight="700" font-size="25">titkol valamit.</text><path d="M92 60h376v4H92zM92 152h376v3H92z" fill="#C4141C"/></svg>
+      <div><h3>Valaki tudja</h3><p>Ismeretlen üzen a kivetítőn, és elindul egy visszaszámláló. Ki kell deríteni, ki az, mielőtt lejár az idő.</p></div>
+    </article>
+  </div>
+  <div class="ways">
+    <div><h3>Videós változat</h3><p>A gyanúsítottak a kivetítőn jelennek meg, a játékmester élőben vezeti a nyomozást. Kevesebb szervezést kér tőletek.</p></div>
+    <div><h3>Élő szereplős változat</h3><p>A gyanúsítottak ott állnak a színpadon, és a ti embereitek közül is beszállhat néhány önként jelentkező. Rövid közös próba kell hozzá.</p></div>
+  </div>
+  <p style="margin-top:34px">Egy játék nagyjából 40 perc. A történetbe bekerül a cégetek neve, logója, terméke és néhány belső poén.</p>
+  <a class="btn" href="#demo" data-play="krimi">Megoldok egy ügyet</a>
+</div></section>
+
+<section class="band sunny" id="szavazas"><div class="in two">
+  <div>
+    <h2>Élő szavazás bármelyik rendezvényen</h2>
+    <p class="lead">Játék nélkül is kérheted. Felteszed a kérdést, a terem szavaz, és mindenki egyszerre látja az eredményt.</p>
+    <ul class="uses"><li>Közönségdíj egy díjátadón</li><li>Kérdések a konferencia előadásai között</li><li>Csapatdöntés egy céges napon</li><li>Vélemények az esemény végén</li></ul>
+    <p style="margin-top:20px">A vendégek a saját telefonjukkal szavaznak, alkalmazást nem kell letölteniük.</p>
+  </div>
+  <form class="own" id="own">
+    <h3>Próbáld ki a saját kérdéseddel</h3>
+    <label for="o-q">Kérdés<input id="o-q" maxlength="90" value="Mi legyen a következő közös program?"></label>
+    <label for="o-1">Első válasz<input id="o-1" maxlength="32" value="Főzőverseny"></label>
+    <label for="o-2">Második válasz<input id="o-2" maxlength="32" value="Kenutúra"></label>
+    <label for="o-3">Harmadik válasz<input id="o-3" maxlength="32" value="Szabadulószoba"></label>
+    <button class="btn" type="submit">Kiteszem a falra</button>
+  </form>
+</div></section>
+
+<section class="band" id="menete"><div class="in">
+  <h2>Mi hozzuk a játékot, a helyszín adja a kivetítőt</h2>
+  <div class="split">
+    <div><h3>Beszélgetés</h3><p>Elmondod, milyen a rendezvény és kik jönnek. Javaslunk hozzá játékot.</p></div>
+    <div><h3>Testreszabás</h3><p>Elkérjük a logót, a kérdésötleteket és a belső poénokat, és beépítjük őket.</p></div>
+    <div><h3>Helyszíni próba</h3><p>A vendégek érkezése előtt végigpróbáljuk a képet, a hangot és a szavazást.</p></div>
+    <div><h3>Játék</h3><p>A játékmester vezeti, a kezelő indítja a videókat. Neked nincs vele dolgod.</p></div>
+  </div>
+  <div class="who">
+    <div><h3>Mi hozzuk</h3><ul><li>A játékprogramot és a szavazást</li><li>A játékmestert</li><li>A kezelőt, aki a technikát irányítja</li><li>A krimi videóit és kellékeit</li></ul></div>
+    <div><h3>A helyszínen kell</h3><ul><li>LED-fal vagy kivetítő</li><li>Hangosítás és mikrofon</li><li>Internet, amit előre ellenőrzünk</li></ul><p style="margin-top:14px">Ha ez nincs meg, a <a href="https://showfactory.hu/">ShowFactory</a> azt is megszervezi.</p></div>
+  </div>
+</div></section>
+
+<section class="band faq" id="kerdesek"><div class="in">
+  <h2>Kérdések rendelés előtt</h2>
+  <details open><summary>Fejenként kell fizetni?</summary><p>Nem. Fix árat adunk, létszámtól függetlenül, így nem jár rosszul az sem, akinél kevesebben jönnek el a tervezettnél.</p></details>
+  <details><summary>Kell hozzá alkalmazást letölteni?</summary><p>Nem. A vendégek beolvasnak egy QR-kódot, és a telefonjuk böngészőjében játszanak.</p></details>
+  <details><summary>Mi van, ha gyenge a helyszín internete?</summary><p>Ezt még az ajánlat előtt egyeztetjük a helyszínnel.</p></details>
+  <details><summary>Lehet a kvíz és a krimi ugyanazon az estén?</summary><p>Igen. A kvíz jól működik vacsora közben, a krimi pedig utána, amikor már mindenki a színpadra figyel.</p></details>
+  <details><summary>Használható a szavazás hivatalos közgyűlési döntéshez?</summary><p>Alapból nem erre készül. A hivatalos szavazásnak jogi feltételei vannak, ezt külön kell egyeztetni.</p></details>
+</div></section>
+
+<section class="band ask" id="kapcsolat"><div class="in two">
+  <div>
+    <h2>Mikor lesz a rendezvényed?</h2>
+    <p class="lead">Írd meg a dátumot és azt, melyik játék érdekel. Visszahívunk, és átbeszéljük, mi illik hozzátok.</p>
+    <a class="tel" href="tel:+36205898462">+36 20 589 8462</a>
+    <a class="mail" href="mailto:info@showfactory.hu">info@showfactory.hu</a>
+  </div>
+  <form id="f">
+    <label for="f-game">Mi érdekel?<select id="f-game"><option>Kvíz játékmesterrel</option><option>Krimi</option><option>Élő szavazás</option><option>Kvíz és krimi együtt</option><option>Még nem tudom</option></select></label>
+    <div class="row"><label for="f-name">Neved<input id="f-name" required autocomplete="name"></label><label for="f-tel">Telefonszámod<input id="f-tel" type="tel" required autocomplete="tel"></label></div>
+    <div class="row"><label for="f-date">A rendezvény napja<input id="f-date" type="date"></label><label for="f-n">Várható létszám<input id="f-n" type="number" min="1" inputmode="numeric"></label></div>
+    <label for="f-msg">Mesélj a rendezvényről<textarea id="f-msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Megírom az e-mailt</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+<footer><div class="in"><span>ShowKvíz, a ShowFactory szolgáltatása. Borcsik Szabolcs egyéni vállalkozó. <a href="https://showfactory.hu/impresszum.html">Impresszum</a>, <a href="https://showfactory.hu/adatkezeles.html">adatkezelés</a></span><span>Az űrlap a saját levelezőprogramodat nyitja meg, ez az oldal nem tárolja, amit beírsz.</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),W=$('wall'),P=$('scr'),hero=$('demo');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let run=0,clock=0;
+const later=(ms,f)=>{const r=run;setTimeout(()=>r===run&&f(),ms)};
+const reset=()=>{run++;clearInterval(clock);hero.classList.remove('off')};
+// Egy jelenet: mi van a falon, mi van a telefonon, és mit indít el egy-egy gomb.
+function show(wall,phone,acts=[],focus=true){
+  W.innerHTML=wall;P.innerHTML=phone+acts.map((a,i)=>`<button class="${a[2]||''}" data-i="${i}">${a[0]}</button>`).join('');
+  P.querySelectorAll('button').forEach(b=>b.onclick=()=>acts[b.dataset.i][1]());
+  if(focus)P.focus({preventScroll:true});
+}
+const bars=(rows,max,unit='')=>`<div class="bars">${rows.map(r=>`<div class="${r.me?'me':''}"><span>${esc(r.n)}</span><u><i style="width:${max?Math.round(r.v/max*100):0}%"></i></u><b>${r.v}${unit}</b></div>`).join('')}</div>`;
+
+// --- Kvíz ---
+const Q=[
+ {q:'Melyik a Naprendszer legnagyobb bolygója?',o:['Szaturnusz','Jupiter','Neptunusz','Föld'],a:1,s:[820,0,760]},
+ {q:'Hány húrja van egy hagyományos hegedűnek?',o:['3','4','5','6'],a:1,s:[790,850,0]},
+ {q:'Melyik évben csatlakozott Magyarország az Európai Unióhoz?',o:['1999','2002','2004','2007'],a:2,s:[0,880,810]},
+ {q:'Igaz vagy hamis? A polipnak három szíve van.',o:['Igaz','Hamis'],a:0,s:[700,640,900]}];
+const T=['Tulipán asztal','Bagoly asztal','Kaktusz asztal'];
+let me,sim;
+function quiz(focus=true){reset();me=0;sim=[0,0,0];
+  show('<h2>Mennyire figyel a csapatod?</h2><p class="big">Négy kérdés, mindegyikre 15 másodperc. Aki gyorsabb, több pontot kap.</p>',
+  '<strong>Ez a te telefonod</strong><p>Innen játszol, a falon pedig azt látod, amit az egész terem.</p>',[['Kezdjük',()=>ask(0),'go']],focus)}
+function ask(i){const q=Q[i],L=15,t0=Date.now();let done=false;
+  const end=k=>{if(done)return;done=true;clearInterval(clock);
+    const left=Math.max(0,1-(Date.now()-t0)/L/1000),ok=k===q.a,p=ok?Math.round((500+500*left)/10)*10:0;me+=p;sim=sim.map((v,j)=>v+q.s[j]);
+    show(`<h2>${q.q}</h2><div class="opts">${q.o.map((o,j)=>`<div class="${j===q.a?'ok':'no'}">${o}</div>`).join('')}</div>`,
+      ok?`<strong>Helyes!</strong><p>+${p} pont, összesen ${me}.</p>`:`<strong>${k<0?'Lejárt az idő':'Nem talált'}</strong><p>A jó válasz: ${q.o[q.a]}. Eddig ${me} pontod van.</p>`,
+      [[i<Q.length-1?'Következő kérdés':'Lássuk a végeredményt',()=>i<Q.length-1?ask(i+1):final(),'go']])};
+  show(`<h2>${q.q}</h2><div class="opts">${q.o.map(o=>`<div>${o}</div>`).join('')}</div><div class="time"><i></i></div>`,`<p>${i+1}. kérdés, összesen ${Q.length}</p>`,q.o.map((o,j)=>[o,()=>end(j)]));
+  const bar=W.querySelector('.time i');clock=setInterval(()=>{const l=1-(Date.now()-t0)/L/1000;bar.style.width=Math.max(0,l*100)+'%';if(l<=0)end(-1)},calm?1000:100)}
+function final(){const r=[{n:'Te',v:me,me:1},...T.map((n,i)=>({n,v:sim[i]}))].sort((a,b)=>b.v-a.v),h=r.findIndex(x=>x.me)+1;
+  show(`<h2>Végeredmény</h2>${bars(r,r[0].v)}`,`<strong>${h}. hely</strong><p>${h===1?'Szép volt! Élőben most a színpadra hívna a játékmester.':'Élőben most kérnél visszavágót.'} A rendezvényeden a kérdések fele rólatok is szólhat.</p>`,[['Újra játszom',()=>ask0(),'go'],['Jöhet a krimi',()=>pick('krimi')]])}
+const ask0=()=>{reset();me=0;sim=[0,0,0];ask(0)};
+
+// --- Krimi: külön mini-ügy, a valódi történetek megoldását nem árulja el ---
+const face={
+ pincer:'<path d="M22 100q0-34 38-34t38 34z" fill="#17191F"/><path d="M50 66l10 22 10-22z" fill="#fff"/><path d="M50 70l10 5 10-5v10l-10-5-10 5z" fill="#C4141C"/><circle cx="60" cy="42" r="20" fill="#E3B08C"/><path d="M40 38q0-20 20-20t20 20q-20-10-40 0z" fill="#4A2F20"/>',
+ dj:'<path d="M22 100q0-34 38-34t38 34z" fill="#C4141C"/><circle cx="60" cy="42" r="20" fill="#9A6A4B"/><path d="M41 34q19-16 38 0v-6q-19-16-38 0z" fill="#17191F"/><path d="M36 44a24 24 0 0 1 48 0" fill="none" stroke="#17191F" stroke-width="5"/><rect x="32" y="38" width="10" height="18" rx="4" fill="#17191F"/><rect x="78" y="38" width="10" height="18" rx="4" fill="#17191F"/>',
+ fotos:'<path d="M22 100q0-34 38-34t38 34z" fill="#5B5F69"/><circle cx="60" cy="42" r="20" fill="#F0C6A6"/><path d="M38 52q-4-36 22-36t22 36q-4-22-22-22T38 52z" fill="#A8512A"/><rect x="42" y="74" width="36" height="22" rx="3" fill="#17191F"/><circle cx="60" cy="85" r="8" fill="#C9CDD3"/>'};
+const pic=k=>`<svg viewBox="0 0 120 100" aria-hidden="true">${face[k]}</svg>`;
+const S=[['pincer','A pincér','Fehér kesztyűben szolgál fel. „Egy tálcányi pohárral álltam a terem közepén. Moccanni sem mertem.”'],
+ ['dj','A DJ','„Végig a pultomnál voltam. A zene egy pillanatra sem állt meg, kérdezzék meg a táncolókat.”'],
+ ['fotos','A fotós','„A telefonommal világítottam, a kijáratot kerestem. Majdnem felborítottam egy asztalt.”']];
+function crime(){reset();
+  show('<h2>Következik az este fénypontja: a vándorserleg!</h2><p class="big">A teremben mindenki a színpadra figyel.</p>','<strong>Az eltűnt serleg</strong><p>Kétperces próbaügy. A terem elsötétül, aztán te jössz.</p>',[['Átadjuk a serleget',dark,'go']])}
+function dark(){hero.classList.add('off');show('<h2>…</h2>','<p>…</p>');
+  later(2200,()=>{hero.classList.remove('off');show('<h2>A serleg eltűnt</h2><p class="big">Két percre az egész épületben elment az áram. Mire visszajött, a talapzat üres volt.</p>','<strong>Te vagy a nyomozó</strong><p>Hol kezdjük? Élőben a többség dönt, itt most te.</p>',[['Megnézzük a talapzatot',()=>clue(0)],['Megkérdezzük a portást',()=>clue(1)]])})}
+function clue(k){show(k?'<h2>A porta</h2><p class="big">„Senki sem ment ki. Itt is leállt minden, még a falióra is.”</p><p>A serleg tehát még az épületben van.</p>':'<h2>A talapzat</h2><p class="big">Sehol egy ujjlenyomat. A tettes kesztyűt viselt, vagy nagyon óvatos volt.</p><p>Erőszak nyoma nincs, a vitrint simán kinyitották.</p>',
+  '<strong>Megvan az első nyom</strong><p>Hárman voltak a talapzat közelében.</p>',[['Halljuk a gyanúsítottakat',accuse,'go']])}
+function accuse(){show(`<h2>Ki nem mond igazat?</h2><div class="sus">${S.map(s=>`<div>${pic(s[0])}<h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div>`,'<strong>Ki vitte el?</strong><p>Olvasd el figyelmesen, mit mondanak.</p>',S.map((s,i)=>[s[1],()=>verdict(i)]))}
+function verdict(i){const ok=i===1;
+  show(`<h2>${ok?'Megvan a tettes: a DJ':'Tévedtél, a DJ volt'}</h2><p class="big">Azt mondta, a zene egy pillanatra sem állt meg. Csakhogy két percig sehol sem volt áram az épületben.</p><p>${ok?'A serleg a hangfal mögül került elő.':S[i][1]+' ártatlan. A serleg a DJ hangfala mögül került elő.'}</p>`,
+  `<strong>${ok?'Szép munka!':'Majdnem.'}</strong><p>Az igazi játék 40 perc, négy gyanúsítottal, a ti cégetekre szabva.</p>`,[['Újra megnézem',crime,'go'],['Ajánlatot kérek',()=>{$('f-game').value='Krimi';$('kapcsolat').scrollIntoView()}]])}
+
+// --- Szavazás ---
+function poll(){reset();const q=$('o-q').value.trim()||'Mi legyen a következő közös program?',o=[1,2,3].map(i=>$('o-'+i).value.trim()).filter(Boolean);if(o.length<2)o.splice(0,9,'Igen','Nem');
+  const wall=(v,t)=>`<h2>${esc(q)}</h2>${bars(o.map((n,i)=>({n,v:v[i]})),Math.max(...v,1))}<p>${t}</p>`,z=o.map(()=>0);
+  show(wall(z,'Várjuk a szavazatokat.'),`<strong>${esc(q)}</strong>`,o.map((n,i)=>[esc(n),()=>vote(i)]));
+  function vote(k){const goal=o.map(()=>12+Math.floor(Math.random()*34)),v=o.map((_,i)=>+(i===k));let n=0;const all=()=>v.reduce((a,b)=>a+b,0);
+    show(wall(v,'1 szavazat érkezett.'),`<strong>Köszönjük!</strong><p>A szavazatod: ${esc(o[k])}. Nézd a falat, most jönnek a többiek.</p>`);
+    clock=setInterval(()=>{n++;goal.forEach((g,i)=>v[i]=Math.round(g*Math.min(1,n/8))+(i===k));
+      if(n<8){W.querySelectorAll('.bars div').forEach((d,i)=>{d.querySelector('i').style.width=v[i]/Math.max(...v)*100+'%';d.querySelector('b').textContent=v[i]});W.querySelector(':scope>p').textContent=all()+' szavazat érkezett.'}
+      else{clearInterval(clock);const m=Math.max(...v),w=o.filter((_,i)=>v[i]===m);show(wall(v,`${all()} szavazat. ${w.length>1?'Döntetlen.':'A terem döntött.'}`),`<strong>${w.length>1?'Döntetlen':'Nyert: '+esc(w[0])}</strong><p>A többi szavazatot a demó találta ki. Írj be saját kérdést is!</p>`,[['Új szavazás',poll,'go'],['Saját kérdést írok',()=>{$('own').scrollIntoView({block:'center'});$('o-q').focus({preventScroll:true})}]])}},420)}}
+
+const games={kviz:quiz,krimi:crime,szav:poll};
+function pick(k,f){for(const g in games)$('t-'+g).setAttribute('aria-pressed',g===k);games[k](f)}
+for(const g in games)$('t-'+g).onclick=()=>pick(g);
+document.querySelectorAll('[data-play]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.play,false)));
+$('own').onsubmit=e=>{e.preventDefault();pick('szav');hero.scrollIntoView()};
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),b=[['Mi érdekel','f-game'],['Név','f-name'],['Telefon','f-tel'],['Dátum','f-date'],['Létszám','f-n'],['Üzenet','f-msg']].map(([n,i])=>n+': '+(v(i)||'-')).join('\n');
+  $('msg').textContent='Megnyitjuk a levelezőprogramodat. Az e-mailt ott kell elküldened. Ha nem nyílik meg, hívj minket: +36 20 589 8462.';
+  const a=document.createElement('a');a.href='mailto:info@showfactory.hu?subject='+encodeURIComponent('Ajánlatkérés: '+v('f-game'))+'&body='+encodeURIComponent(b);a.click()};
+
+// Közönség: fejek, közöttük néhány feltartott telefon.
+let h='';for(let x=-10,i=0;x<1220;x+=44,i++){const r=17+(i*7%5),y=62+(i*13%17);h+=`<circle cx="${x+22}" cy="${y}" r="${r}"/><path d="M${x-12} 110q0-${46-(i%3)*4} 34-${46-(i%3)*4}t34 ${46-(i%3)*4}z"/>`;if(i%4===2)h+=`<path d="M${x+44} 100l7-66h9l3 66z"/><rect x="${x+45}" y="10" width="20" height="33" rx="3"/><rect x="${x+47.5}" y="13" width="15" height="27" rx="1" fill="#FFD447"/>`}
+$('hall').innerHTML=`<g fill="#4A0308">${h}</g>`;
+quiz(false);
+}
+</script>
+</body>
+</html>
