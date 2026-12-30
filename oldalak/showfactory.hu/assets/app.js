@@ -40,3 +40,9 @@ if (form) {
     say(form.dataset.noendpoint, 'is-ok');
   });
 }
+
+// „Legyek próbapartner”: előre beírja az űrlapba, miről van szó.
+document.getElementById('proba')?.addEventListener('click', () => {
+  const t = form?.elements.message;
+  if (t && !t.value) t.value = 'A Bemutatlak program próbapartnere szeretnék lenni.';
+});

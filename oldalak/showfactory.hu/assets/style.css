@@ -179,3 +179,14 @@ h3 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 .4rem; letter-spacing: -.
 .plays li { border-top: 3px solid var(--tally); padding-top: 1rem; }
 .plays p { margin: .4rem 0 0; color: var(--steel); }
 @media (max-width: 760px) { .plays { grid-template-columns: 1fr; } }
+
+/* Bemutatlak */
+.bem { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3rem 5rem; align-items: center; }
+.bem__uj { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; background: #14181F; color: #fff; font-weight: 700; font-size: .95rem; border-radius: var(--radius); }
+.bem__lep { padding-left: 1.4rem; margin: 0 0 1.4rem; } .bem__lep li { margin: .6rem 0; padding-left: .3rem; } .bem__lep li::marker { color: var(--tally); font-weight: 800; }
+.bem__kep { margin: 0; } .bem__kep figcaption { margin-top: .9rem; text-align: center; font-size: .9rem; color: var(--steel); }
+.bem__tel { background: #fff; border: 12px solid #14181F; border-radius: 38px; padding: 2.2rem 1.5rem 1.6rem; box-shadow: 0 18px 40px rgba(20,24,31,.18); }
+.bem__tel p { margin: 0; } .bem__kor { color: var(--tally-ink); font-weight: 700; } .bem__nev { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: .3rem 0 .1rem !important; }
+.bem__mert { margin: 1.4rem 0 !important; padding: 1rem 0; border: solid var(--line); border-width: 1px 0; } .bem__mert b { display: block; }
+.bem__hol { display: flex; justify-content: space-between; background: var(--tally); color: #fff; border-radius: 10px; padding: .9rem 1.1rem; font-size: 1.15rem; }
+@media (max-width: 860px) { .bem { grid-template-columns: 1fr; } .bem__kep { width: min(320px, 100%); margin: 0 auto; } }
