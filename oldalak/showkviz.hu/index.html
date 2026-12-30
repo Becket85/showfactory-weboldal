@@ -126,6 +126,14 @@ footer{background:var(--ink);color:#DDDBD8;padding:30px max(5vw,16px);font-size:
 @media(max-width:760px){.akta:has(+.lelet) div{min-height:112px}.hullam text{font-size:42px}.hullam{margin-bottom:-6px}}
 @media(max-width:560px){.wall .bars div{grid-template-columns:minmax(0,1fr) 44px;gap:3px 10px}.wall .bars span{grid-column:1/-1}}
 @media(max-width:430px){.wall .opts{grid-template-columns:minmax(0,1fr)}}
+/* krimi menete */
+.filmcim{font-size:clamp(25px,3vw,36px);line-height:1.1;margin-top:clamp(44px,5vw,64px)}
+.menet{list-style:none;margin:30px 0 0;padding:0}.menet li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 30px;padding:20px 0 20px 22px;border-left:8px solid var(--red);border-bottom:1px solid #3A3D47}
+.menet li.t{border-left-color:var(--sun)}.menet li.e{border-left-color:#fff}.menet li:first-child{border-top:1px solid #3A3D47}
+.menet b{font-size:17px;color:#fff}.menet p{color:#DDDBD8;margin-top:6px}
+.dark .ways{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+@media(max-width:860px){.dark .ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.menet li{grid-template-columns:minmax(0,1fr);padding-left:16px}.menet b{font-weight:600;color:#DDDBD8}}
 </style>
 </head>
 <body>
@@ -139,7 +147,7 @@ footer{background:var(--ink);color:#DDDBD8;padding:30px max(5vw,16px);font-size:
   <svg class="fenyek" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="feny" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="url(#feny)"><path d="M150-10l-120 720h260L170-10z"/><path d="M420-10l-90 720h230L440-10z"/><path d="M760-10l-120 720h230L780-10z"/><path d="M1030-10l-110 720h260L1050-10z"/></g></svg>
   <div class="in">
     <div class="fejsor"><div><h1>Az egész terem játszik</h1>
-      <p class="lead">Kvíz játékmesterrel, közösen megoldott krimi és élő szavazás a rendezvényedre. A vendégek a telefonjukon válaszolnak, az eredmény azonnal a falon van.</p></div>
+      <p class="lead">Kvíz játékmesterrel, filmjelenetekkel és élő szereplőkkel játszott krimi, meg élő szavazás a rendezvényedre. A vendégek a telefonjukon válaszolnak, az eredmény azonnal a falon van.</p></div>
       <div class="tabs" role="group" aria-label="Melyiket próbálod ki?">
         <button id="t-kviz" aria-pressed="true">Kvíz</button>
         <button id="t-krimi" aria-pressed="false">Krimi</button>
@@ -173,6 +181,15 @@ footer{background:var(--ink);color:#DDDBD8;padding:30px max(5vw,16px);font-size:
 <section class="band dark" id="krimi"><div class="in">
   <h2>Krimi, amit a terem old meg</h2>
   <p class="lead">Valami történik a rendezvényen, és a vendégek lesznek a nyomozók. A többség dönti el, merre halad az ügy, és a végén közösen neveznek meg egy tettest. Lehet, hogy tévednek.</p>
+  <h3 class="filmcim">50% film, 50% színház, 100% izgalom.<br>Végül a terem dönt.</h3>
+  <p style="margin-top:12px">Nem kérdések jönnek egymás után, hanem egy történet, amelyben a vendégek is benne vannak. Így játszódik, ha a videót és az élő szereplőket vegyítjük:</p>
+  <ol class="menet">
+    <li><b>A kivetítőn</b><div><h3>Filmjelenettel indul</h3><p>Elsötétül a terem, és a falon látjátok, mi történt. Innen már mindenki tanú.</p></div></li>
+    <li class="t"><b>A telefonokon</b><div><h3>A terem dönt</h3><p>Kit hallgassunk ki először? Amire a többség szavaz, az a jelenet következik.</p></div></li>
+    <li class="e"><b>A színpadon</b><div><h3>Belép a gyanúsított</h3><p>Akit az előbb filmen láttatok, most ott áll előttetek. A játékmester faggatja, ti pedig figyelitek, hol hibázik.</p></div></li>
+    <li><b>A kivetítőn</b><div><h3>Előkerül egy bizonyíték</h3><p>Egy felvétel, egy hangüzenet vagy egy fotó, ami mást mutat, mint amit az előbb hallottatok.</p></div></li>
+    <li class="e"><b>Az egész teremben</b><div><h3>Kimondjátok, ki volt</h3><p>Utolsó szavazás, aztán kiderül az igazság. Lehet, hogy a tettes megússza.</p></div></li>
+  </ol>
   <div class="cases">
     <article>
       <svg viewBox="0 0 560 250" aria-hidden="true"><defs><radialGradient id="b1" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#46536D"/><stop offset="1" stop-color="#080B12"/></radialGradient><linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F5F9"/><stop offset=".45" stop-color="#8E98A8"/><stop offset="1" stop-color="#3B4454"/></linearGradient><linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBB5" stop-opacity=".6"/><stop offset="1" stop-color="#FFEBB5" stop-opacity="0"/></linearGradient></defs><rect width="560" height="250" fill="url(#b1)"/><path d="M262 0h36l150 226H112z" fill="url(#b3)"/><ellipse cx="280" cy="216" rx="190" ry="18" fill="#05070B"/><path d="M246 96V80q0-10 10-10h48q10 0 10 10v16h-10V80h-48v16z" fill="#6C7687"/><rect x="180" y="94" width="200" height="116" rx="8" fill="url(#b2)"/><path d="M180 146h200v5H180z" fill="#232A36"/><path d="M196 104h168M196 200h168" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><rect x="214" y="138" width="24" height="21" rx="3" fill="#1A202B"/><rect x="322" y="138" width="24" height="21" rx="3" fill="#1A202B"/><g transform="translate(424 168)"><path d="M0 44L22 0l22 44z" fill="#FFD447"/><text x="22" y="37" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="22" fill="#17191F">1</text></g></svg>
@@ -183,8 +200,10 @@ footer{background:var(--ink);color:#DDDBD8;padding:30px max(5vw,16px);font-size:
       <div><h3>Valaki tudja</h3><p>Ismeretlen üzen a kivetítőn, és elindul egy visszaszámláló. Ki kell deríteni, ki az, mielőtt lejár az idő.</p></div>
     </article>
   </div>
+  <h3 class="filmcim">Három változatban kérheted</h3>
   <div class="ways">
     <div><h3>Videós változat</h3><p>A gyanúsítottak a kivetítőn jelennek meg, a játékmester élőben vezeti a nyomozást. Kevesebb szervezést kér tőletek.</p></div>
+    <div><h3>Vegyes változat</h3><p>A történet filmen indul, a kulcsjelenetek élőben játszódnak. Egy-két szereplővel is működik.</p></div>
     <div><h3>Élő szereplős változat</h3><p>A gyanúsítottak ott állnak a színpadon, és a ti embereitek közül is beszállhat néhány önként jelentkező. Rövid közös próba kell hozzá.</p></div>
   </div>
   <p style="margin-top:34px">Egy játék nagyjából 40 perc. A történetbe bekerül a cégetek neve, logója, terméke és néhány belső poén.</p>
